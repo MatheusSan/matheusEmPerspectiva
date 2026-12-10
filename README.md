@@ -1,6 +1,6 @@
 # Matheus em Perspectiva
 
-Aplicação React de blog de relatos e reflexões, com Vite. O conteúdo é alimentado por `data/reports.json`, permitindo atualizar e expandir os relatos sem alterar os componentes.
+Aplicação React de blog de relatos e reflexões, com Vite. O conteúdo é alimentado por `public/data/reports.json`, permitindo atualizar e expandir os relatos sem alterar os componentes.
 
 ## Desenvolvimento
 
@@ -22,7 +22,7 @@ npm run preview
 
 ## Como alimentar os relatos
 
-Edite `data/reports.json`, adicionando objetos aos arrays `reports` ou `quotes` conforme o formato já existente.
+Edite `public/data/reports.json`, adicionando objetos aos arrays `reports` ou `quotes` conforme o formato já existente.
 
 ## Estrutura
 
@@ -33,4 +33,4 @@ Edite `data/reports.json`, adicionando objetos aos arrays `reports` ou `quotes` 
 - `src/components/index.js` – exportações nomeadas dos componentes
 - `src/style.css` – estilos da composição da página
 - `styles.css` – variáveis, estilos globais e elementos compartilhados
-- `data/reports.json` – conteúdo do blog
+- `public/data/reports.json` – conteúdo do blog, servido como arquivo estático
