@@ -1,35 +1,36 @@
 # Matheus em Perspectiva
 
-Site estático de blog de relatos e reflexões, com estrutura em HTML, CSS, JavaScript e JSON. O conteúdo é alimentado por `data/reports.json`, permitindo atualizar e expandir os relatos sem reescrever o HTML principal.
+Aplicação React de blog de relatos e reflexões, com Vite. O conteúdo é alimentado por `data/reports.json`, permitindo atualizar e expandir os relatos sem alterar os componentes.
 
-## Como visualizar
+## Desenvolvimento
 
-Abra a pasta do projeto em um servidor local, por exemplo:
+Instale as dependências e inicie o servidor local:
 
 ```bash
-cd c:\vscode\matheusEmPerspectiva
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Depois acesse:
+O Vite informará o endereço local para acessar no navegador.
 
-```text
-http://localhost:8000
+## Build de produção
+
+```bash
+npm run build
+npm run preview
 ```
 
 ## Como alimentar os relatos
 
-Edite o arquivo:
-
-```text
-data/reports.json
-```
-
-Adicione novos objetos no array `reports` seguindo o formato dos exemplos já existentes.
+Edite `data/reports.json`, adicionando objetos aos arrays `reports` ou `quotes` conforme o formato já existente.
 
 ## Estrutura
 
-- `index.html` – layout principal
-- `styles.css` – design responsivo e visual moderno
-- `script.js` – renderização dos dados e modal de detalhes
-- `data/reports.json` – banco de dados inicial em JSON
+- `index.html` – documento HTML e ponto de entrada da aplicação
+- `src/main.jsx` – inicialização do React
+- `src/App.jsx` – composição da página, carregamento dos dados e estado
+- `src/components/` – cada componente tem sua pasta com `index.jsx` e `style.css`
+- `src/components/index.js` – exportações nomeadas dos componentes
+- `src/style.css` – estilos da composição da página
+- `styles.css` – variáveis, estilos globais e elementos compartilhados
+- `data/reports.json` – conteúdo do blog
