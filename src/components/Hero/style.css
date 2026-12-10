@@ -39,9 +39,11 @@
 }
 
 .btn-secondary {
-  border-color: rgba(45, 106, 79, 0.25);
+  border-color: rgba(45, 106, 79) !important;
+  border-width: 2px !important;
   background: rgba(255, 255, 255, 0.35);
   color: var(--green-deep);
+  box-shadow: 0 24px 32px rgba(21, 31, 25, 0.14);
 }
 
 .hero-card {

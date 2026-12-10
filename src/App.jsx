@@ -1,34 +1,51 @@
 import React, { useEffect, useState } from 'react';
 import { AboutSection, Header, Hero, QuotesSection, ReportCard, ReportModal } from './components/index.js';
+import quotesData from './components/QuotesSection/quotes.json';
+import { getReports } from './firebase.js';
 import './style.css';
 
 function App() {
   const [reports, setReports] = useState([]);
-  const [quotes, setQuotes] = useState([]);
   const [selectedReport, setSelectedReport] = useState(null);
   const [loadError, setLoadError] = useState(false);
 
+  function handleSelectReport(report) {
+    window.history.replaceState(null, '', `#${encodeURIComponent(report.id)}`);
+    setSelectedReport(report);
+  }
+
+  function handleCloseReport() {
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    setSelectedReport(null);
+  }
+
   useEffect(() => {
-    const controller = new AbortController();
+    let active = true;
 
     async function loadData() {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/reports.json`, {
-          signal: controller.signal
-        });
-        if (!response.ok) throw new Error(`Falha ao carregar os relatos (${response.status})`);
-        const data = await response.json();
-        setReports(Array.isArray(data.reports) ? data.reports : []);
-        setQuotes(Array.isArray(data.quotes) ? data.quotes : []);
+        const data = await getReports();
+        if (!active) return;
+        setReports(data);
+
+        if (data.length > 0) {
+          const hash = window.location.hash.slice(1);
+          const reportFromHash = data.find((report) => report.id === hash);
+          if (reportFromHash) {
+            setSelectedReport(reportFromHash);
+          }
+        }
       } catch (error) {
-        if (error.name === 'AbortError') return;
+        if (!active) return;
         console.error('Não foi possível carregar os dados do projeto:', error);
         setLoadError(true);
       }
     }
 
     loadData();
-    return () => controller.abort();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -48,7 +65,7 @@ function App() {
             </div>
             <div className="report-list" aria-live="polite">
               {reports.length > 0 ? reports.map((report) => (
-                <ReportCard key={report.id} report={report} onSelect={setSelectedReport} />
+                <ReportCard key={report.id} report={report} onSelect={handleSelectReport} />
               )) : (
                 <p className="no-reports">
                   {loadError ? 'Não foi possível carregar os relatos.' : 'Carregando relatos…'}
@@ -58,11 +75,11 @@ function App() {
             </div>
           </section>
 
-          <QuotesSection quotes={quotes} />
+          <QuotesSection quotes={quotesData.quotes} />
           <AboutSection />
         </main>
       </div>
-      <ReportModal report={selectedReport} onClose={() => setSelectedReport(null)} />
+      <ReportModal report={selectedReport} onClose={handleCloseReport} />
     </>
   );
 }
