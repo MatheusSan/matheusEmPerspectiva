@@ -8,6 +8,15 @@ function App() {
   const [reports, setReports] = useState([]);
   const [selectedReport, setSelectedReport] = useState(null);
   const [loadError, setLoadError] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem('theme');
+    return savedTheme === 'dark' ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('theme', theme);
+  }, [theme]);
 
   function handleSelectReport(report) {
     window.history.replaceState(null, '', `#${encodeURIComponent(report.id)}`);
@@ -51,7 +60,7 @@ function App() {
   return (
     <>
       <div className="page-shell">
-        <Header />
+        <Header theme={theme} onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} />
         <main>
           <Hero />
 
