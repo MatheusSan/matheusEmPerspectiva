@@ -18,6 +18,12 @@ npm run build
 npm run preview
 ```
 
+## Analytics
+
+O Vercel Web Analytics é inicializado no cliente pelo pacote `@vercel/analytics`.
+Para receber métricas, habilite **Analytics** nas configurações do projeto no
+painel da Vercel e faça um novo deploy.
+
 ## Estrutura
 
 - `index.html` – documento HTML e ponto de entrada da aplicação
