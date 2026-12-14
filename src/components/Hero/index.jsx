@@ -3,7 +3,7 @@ import './style.css';
 
 export function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" data-reveal>
       <div className="hero-copy">
         <p className="section-label">Reflexões da vida no cotidiano</p>
         <h2>Conhecer para compreender. Investigar para contar.</h2>

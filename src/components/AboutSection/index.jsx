@@ -3,7 +3,7 @@ import './style.css';
 
 export function AboutSection() {
   return (
-    <section id="sobre" className="about-section">
+    <section id="sobre" className="about-section" data-reveal>
       <div className="about-card">
         <p className="section-label">Sobre o projeto</p>
         <h2>Um espaço para contar histórias que transformam a visão.</h2>
